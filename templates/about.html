@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>About PitPixie</title>
+  <style>
+  /* Light theme (default) */
+  body[data-theme="light"] {
+    background: #D3E5E8;
+    color: #222;
+  }
+
+  body[data-theme="light"] .about-content {
+    color: #222;
+  }
+
+  /* Dark theme */
+  body[data-theme="dark"] {
+    background: #14213D;
+    color: #eee;
+  }
+
+  body[data-theme="dark"] .about-content {
+    color: #eee;
+  }
+
+  body {
+    font-family: sans-serif;
+    padding: 20px;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+ body.theme-loading {
+  opacity: 0;
+}
+
+body:not(.theme-loading) {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+</style>
+
+</head>
+<body >
+  <div class="about-content">
+    <p><strong>PitPixie</strong> is an AI-powered document analysis tool designed to help users explore large Mine Closure Plan documents more easily. The system allows users to upload documents and ask questions about their content using natural language.
+    PitPixie uses Microsoft Azure AI technologies and a Retrieval-Augmented Generation (RAG) approach to retrieve relevant information from documents and generate helpful responses. It also supports document filtering, chat history, and page referencing to make navigating complex technical reports easier.
+    This prototype was developed to explore how artificial intelligence can improve access to information within large environmental and mining documents.</p>
+
+    <p>✨ Features include:</p>
+    <ul>
+      <li>Chat with an AI agent about uploaded documents.</li>
+      <li>Upload and analyze large PDF documents.</li>
+      <li>Filter documents by mine site.</li>
+      <li>Export chat results (CSV format).</li>
+      <li>Persistent chat history.</li>
+      <li>Page number referencing for document responses.</li>
+      <li>Secure secret management using Azure Key Vault.</li>
+      <li>Configurable user interface with theme support.</li>
+    </ul>
+
+    <p><em>Developed by Vanessa Perera.</em></p>
+  </div>
+
+  <script>
+    function applyTheme(theme) {
+      document.body.setAttribute("data-theme", theme);
+      document.body.classList.remove("theme-loading");
+    } 
+
+    window.addEventListener("message", (event) => {
+      if (event.data.theme) {
+        applyTheme(event.data.theme);
+      }
+    });
+
+    // Fallback: always remove theme-loading after 1 second
+    setTimeout(() => {
+      if (!document.body.hasAttribute("data-theme")) {
+        applyTheme("light");
+      } else {
+        document.body.classList.remove("theme-loading");
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
+
+
+
